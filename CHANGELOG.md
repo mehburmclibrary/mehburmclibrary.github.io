@@ -5,6 +5,10 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir; sür
 
 ## [Unreleased]
 
+### Değişti
+
+- Yeni MehburMC logosu: site simgeleri ve bağlantı paylaşılınca çıkan önizleme görseli yenilendi.
+
 ### Eklendi
 
 - Ana sayfada MehburMC Launcher sitesine giden bir tanıtım kartı.
