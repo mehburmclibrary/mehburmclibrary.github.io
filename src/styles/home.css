@@ -8,6 +8,9 @@
   width: clamp(88px, 18vw, 120px);
   height: auto;
   margin: 0 auto 1.5rem;
+  /* Saydam logo her iki temada da koyu kutunun içinde, kenara değmeden dursun */
+  padding: 10px;
+  background: #071117;
   border-radius: 24px;
   box-shadow: var(--glow-md);
 }
