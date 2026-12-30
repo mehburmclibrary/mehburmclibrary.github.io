@@ -111,30 +111,48 @@
               </div>
             </fieldset>
 
-            <div class="field">
-              <label for="f-loader" data-i18n="library.loader">Loader</label>
-              <select id="f-loader" name="loader">
-                <option value="" data-i18n="library.anyLoader">Hepsi</option>
-                <option value="fabric">Fabric</option>
-                <option value="quilt">Quilt</option>
-                <option value="forge">Forge</option>
-                <option value="neoforge">NeoForge</option>
-              </select>
+            <!-- Telefonda ek filtreler bu düğmenin arkasına katlanır; geniş ekranda düğme gizli -->
+            <div class="filters-toggle-row">
+              <button
+                class="btn btn-ghost btn-sm filters-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="filters-more"
+                data-filters-toggle
+              >
+                <span data-filters-toggle-label>Daha fazla filtre</span>
+                <svg class="icon icon-sm toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
             </div>
 
-            <div class="field">
-              <label for="f-mc" data-i18n="library.mc">Minecraft sürümü</label>
-              <select id="f-mc" name="mc">
-                <option value="" data-i18n="library.anyMc">Hepsi</option>
-              </select>
-            </div>
+            <div class="filters-more" id="filters-more" data-filters-more>
+              <div class="field">
+                <label for="f-loader" data-i18n="library.loader">Loader</label>
+                <select id="f-loader" name="loader">
+                  <option value="" data-i18n="library.anyLoader">Hepsi</option>
+                  <option value="fabric">Fabric</option>
+                  <option value="quilt">Quilt</option>
+                  <option value="forge">Forge</option>
+                  <option value="neoforge">NeoForge</option>
+                </select>
+              </div>
 
-            <div class="field">
-              <label for="f-sort" data-i18n="library.sort">Sırala</label>
-              <select id="f-sort" name="sort">
-                <option value="new" data-i18n="library.sortNew">En yeni</option>
-                <option value="name" data-i18n="library.sortName">Ada göre (A–Z)</option>
-              </select>
+              <div class="field">
+                <label for="f-mc" data-i18n="library.mc">Minecraft sürümü</label>
+                <select id="f-mc" name="mc">
+                  <option value="" data-i18n="library.anyMc">Hepsi</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-sort" data-i18n="library.sort">Sırala</label>
+                <select id="f-sort" name="sort">
+                  <option value="new" data-i18n="library.sortNew">En yeni</option>
+                  <option value="name" data-i18n="library.sortName">Ada göre (A–Z)</option>
+                </select>
+              </div>
             </div>
 
             <div class="field field-clear">

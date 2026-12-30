@@ -63,6 +63,8 @@ export const tr = {
   "kind.shader": "Shader",
   "library.title": "Kütüphane",
   "library.resultsHeading": "Sonuçlar",
+  "library.moreFilters": "Daha fazla filtre",
+  "library.moreFiltersCount": "Daha fazla filtre ({n})",
   "library.lead":
     "Onaylanmış bütün içerik burada. Giriş yapmadan arayabilir, filtreleyebilir ve indirebilirsin.",
   "library.filters": "Filtreler",

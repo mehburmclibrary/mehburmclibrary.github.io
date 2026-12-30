@@ -80,6 +80,72 @@ describe("kütüphane listesi", () => {
     expect(document.querySelector<HTMLInputElement>("#f-q")!.value).toBe("glow");
   });
 
+  it("'Daha fazla filtre' düğmesi ek filtreleri açıp kapatır", async () => {
+    initLibraryList(document, source());
+    await flush();
+    const toggle = document.querySelector<HTMLButtonElement>("[data-filters-toggle]")!;
+    const box = document.querySelector<HTMLElement>("#filters-more")!;
+    expect(toggle.getAttribute("aria-controls")).toBe("filters-more");
+    expect(toggle.textContent!.trim()).toBe("More filters");
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(box.hasAttribute("data-open")).toBe(false);
+    // Loader, sürüm ve sıralama bu bölümde; temizle düğmesi dışında kalır
+    expect(box.querySelector("#f-loader")).not.toBeNull();
+    expect(box.querySelector("#f-mc")).not.toBeNull();
+    expect(box.querySelector("#f-sort")).not.toBeNull();
+    expect(box.querySelector('button[type="reset"]')).toBeNull();
+
+    toggle.click();
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(box.hasAttribute("data-open")).toBe(true);
+    toggle.click();
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(box.hasAttribute("data-open")).toBe(false);
+  });
+
+  it("kapalı bölümde seçili filtre varsa sayısını düğmede gösterir", async () => {
+    mount("?loader=fabric&mc=26.2&sort=name&kind=mod");
+    initLibraryList(document, source());
+    await flush();
+    const label = () =>
+      document.querySelector<HTMLButtonElement>("[data-filters-toggle]")!.textContent!.trim();
+    // Tür (kind) bölümün dışında olduğu için sayılmaz
+    expect(label()).toBe("More filters (3)");
+    setLang("tr", false);
+    await flush();
+    expect(label()).toBe("Daha fazla filtre (3)");
+  });
+
+  it("sayaç her filtreyi tek tek sayar ve yükleme sürerken de dili değiştirir", async () => {
+    let finish: (() => void) | undefined;
+    const listItems = vi.fn(
+      () =>
+        new Promise<{ items: never[]; total: number }>((resolve) => {
+          finish = () => resolve({ items: [], total: 0 });
+        }),
+    );
+    initLibraryList(document, source({ listItems }));
+    const label = () =>
+      document.querySelector<HTMLButtonElement>("[data-filters-toggle]")!.textContent!.trim();
+    const change = (id: string, value: string) => {
+      const el = document.querySelector<HTMLSelectElement>(id)!;
+      el.value = value;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    expect(label()).toBe("More filters");
+    change("#f-loader", "fabric");
+    expect(label()).toBe("More filters (1)");
+    change("#f-sort", "name");
+    expect(label()).toBe("More filters (2)");
+    change("#f-loader", "");
+    expect(label()).toBe("More filters (1)");
+    // Liste hâlâ yükleniyor (istek bitmedi) ama düğme yeni dilde
+    setLang("tr", false);
+    expect(label()).toBe("Daha fazla filtre (1)");
+    finish?.();
+    await flush();
+  });
+
   it("filtre değişince adres güncellenir ve liste yeniden yüklenir", async () => {
     const src = source();
     initLibraryList(document, src);

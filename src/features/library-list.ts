@@ -36,6 +36,9 @@ export function initLibraryList(root: ParentNode, source: LibrarySource): void {
   const mc = form.elements.namedItem("mc") as HTMLSelectElement;
   const sort = form.elements.namedItem("sort") as HTMLSelectElement;
   const clear = form.querySelector<HTMLButtonElement>('button[type="reset"]');
+  const moreToggle = form.querySelector<HTMLButtonElement>("[data-filters-toggle]");
+  const moreLabel = form.querySelector<HTMLElement>("[data-filters-toggle-label]");
+  const moreBox = form.querySelector<HTMLElement>("[data-filters-more]");
   const kindInputs = () => [...form.querySelectorAll<HTMLInputElement>('input[name="kind"]')];
 
   let filters: Filters = filtersFromParams(new URLSearchParams(location.search));
@@ -74,9 +77,27 @@ export function initLibraryList(root: ParentNode, source: LibrarySource): void {
     history.replaceState(null, "", p ? `${location.pathname}?${p}` : location.pathname);
   }
 
+  /** Katlanan bölümdeki (loader, sürüm, sıralama) seçili filtre sayısı. */
+  function hiddenFilterCount(): number {
+    return (
+      Number(filters.loader !== null) +
+      Number(filters.mc !== null) +
+      Number(filters.sort !== DEFAULT_FILTERS.sort)
+    );
+  }
+
+  // Telefonda "Daha fazla filtre": kapalıyken de kaç filtrenin açık olduğu düğmede görünür
+  function renderMoreToggle() {
+    if (!moreLabel) return;
+    const n = hiddenFilterCount();
+    moreLabel.textContent =
+      n > 0 ? tf("library.moreFiltersCount", { n }) : t("library.moreFilters");
+  }
+
   function render() {
     results!.setAttribute("aria-busy", String(loading));
     if (clear) clear.hidden = !hasActiveFilters(filters);
+    renderMoreToggle();
     if (loading && items.length === 0) return; // iskelet kartlar zaten gösteriliyor
 
     results!.replaceChildren(...items.map((i) => itemCard(i)));
@@ -176,7 +197,14 @@ export function initLibraryList(root: ParentNode, source: LibrarySource): void {
     update(readForm());
   });
   more.addEventListener("click", () => void load(true));
+  moreToggle?.addEventListener("click", () => {
+    const open = moreToggle.getAttribute("aria-expanded") !== "true";
+    moreToggle.setAttribute("aria-expanded", String(open));
+    moreBox?.toggleAttribute("data-open", open);
+  });
   onLangChange(() => {
+    // Filtre düğmesi liste yüklenirken de yeni dile geçsin
+    renderMoreToggle();
     if (!loading) render();
   });
 

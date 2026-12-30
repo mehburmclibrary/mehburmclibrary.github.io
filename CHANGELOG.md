@@ -8,6 +8,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir; sür
 ### Değişti
 
 - Yeni MehburMC logosu: site simgeleri ve bağlantı paylaşılınca çıkan önizleme görseli yenilendi.
+- Telefonda kütüphane sayfasının filtreleri sadeleşti: loader, sürüm ve sıralama "Daha fazla filtre"
+  düğmesinin arkasında; böylece ilk ekranda içerikler de görünüyor.
 
 ### Eklendi
 
@@ -21,6 +23,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir; sür
 
 - Açık temada bazı yazılar zeminle yeterince ayrışmıyordu (erişilebilirlik); renk koyulaştırıldı.
 - İçerik sayfası yüklenirken alt bilgi aşağı zıplıyordu.
+- Telefonda küçük kalan düğme ve bağlantılar ("Şifremi unuttum", "Kayıt ol", "Şikâyet et" gibi)
+  parmakla rahat basılacak büyüklüğe getirildi.
 
 ## [1.0.0] - 2026-11-18
 

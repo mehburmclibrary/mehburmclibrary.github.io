@@ -63,6 +63,36 @@
   align-self: flex-start;
 }
 
+/* Ek filtreler (loader, sürüm, sıralama): geniş ekranda doğrudan ızgaranın parçası, telefonda
+   "Daha fazla filtre" düğmesiyle açılır; böylece ilk ekranda sonuçlar da görünür */
+.filters-more {
+  display: contents;
+}
+.filters-toggle-row {
+  display: none;
+}
+.toggle-icon {
+  transition: transform 0.2s ease;
+}
+.filters-toggle[aria-expanded="true"] .toggle-icon {
+  transform: rotate(180deg);
+}
+@media (max-width: 639px) {
+  .filters-toggle-row {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+  .filters-more {
+    display: none;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+    gap: 1rem 1.25rem;
+  }
+  .filters-more[data-open] {
+    display: grid;
+  }
+}
+
 .field input[type="search"],
 .field select {
   width: 100%;
@@ -372,6 +402,11 @@
   gap: 0.4rem;
   margin-bottom: 1.5rem;
   font-weight: 600;
+}
+@media (pointer: coarse) {
+  .back-link {
+    min-height: 44px;
+  }
 }
 .item-header {
   display: flex;

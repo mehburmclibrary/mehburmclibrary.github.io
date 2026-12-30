@@ -65,6 +65,8 @@ export const en: Record<MessageKey, string> = {
   "kind.shader": "Shader",
   "library.title": "Library",
   "library.resultsHeading": "Results",
+  "library.moreFilters": "More filters",
+  "library.moreFiltersCount": "More filters ({n})",
   "library.lead": "All approved content is here. Search, filter and download without signing in.",
   "library.filters": "Filters",
   "library.search": "Search",
