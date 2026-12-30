@@ -169,6 +169,16 @@
     color 0.2s ease,
     background-color 0.2s ease;
 }
+/* Dokunmatik ekranda logo bağlantısı ve dil düğmeleri en az 44px dokunma alanı alır */
+@media (pointer: coarse) {
+  .brand {
+    min-height: 44px;
+  }
+  .lang-switch button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
 .lang-switch button:hover {
   color: var(--text);
 }

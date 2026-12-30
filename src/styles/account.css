@@ -95,6 +95,14 @@
   cursor: default;
   text-decoration: none;
 }
+/* Dokunmatik ekranda parmakla rahat basılsın: en az 44px yükseklik (görünüm aynı kalır) */
+@media (pointer: coarse) {
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 
 .auth-links {
   display: flex;

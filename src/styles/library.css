@@ -403,6 +403,11 @@
   margin-bottom: 1.5rem;
   font-weight: 600;
 }
+@media (pointer: coarse) {
+  .back-link {
+    min-height: 44px;
+  }
+}
 .item-header {
   display: flex;
   flex-direction: column;
