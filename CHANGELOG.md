@@ -5,6 +5,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir; sür
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-31
+
 ### Değişti
 
 - Yeni MehburMC logosu: site simgeleri ve bağlantı paylaşılınca çıkan önizleme görseli yenilendi.
@@ -58,7 +60,8 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir; sür
 - Açık/koyu tema ve Türkçe/İngilizce dil anahtarı eklendi; seçimler tarayıcıda hatırlanıyor.
 - Her değişiklikte testler GitHub'da otomatik çalışıyor, geçerse site kendiliğinden yayınlanıyor.
 
-[Unreleased]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mehburmclibrary/mehburmclibrary.github.io/releases/tag/v0.1.0
